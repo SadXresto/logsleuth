@@ -8,6 +8,46 @@ import {
   timestampRange,
 } from './format';
 import { RULE_META } from './detect';
+import { buildAssistantAnswer, type AssistantAnswer } from './assistant';
+
+/** Fixed note that marks the assistant summary as local text, not a model output. */
+export const ASSISTANT_REPORT_NOTE =
+  'Generated locally on your device from the parsed events and the rule output. No trained model, ' +
+  'no downloaded weights and no network request. The summary repeats facts that appear in this report ' +
+  'and adds no new findings.';
+
+export function assistantSummary(input: ReportInput): AssistantAnswer {
+  return buildAssistantAnswer(
+    {
+      dataset: input.dataset,
+      leads: input.leads,
+      bookmarks: input.bookmarks,
+      notes: input.notes,
+      caseEvidence: input.caseEvidence,
+    },
+    'overview',
+  );
+}
+
+function assistantMarkdown(answer: AssistantAnswer): string[] {
+  return [
+    '## Local assistant summary',
+    '',
+    `> ${escapeText(ASSISTANT_REPORT_NOTE)}`,
+    '',
+    `### ${escapeText(answer.title)}`,
+    '',
+    ...answer.paragraphs.flatMap((paragraph) => [escapeText(paragraph), '']),
+    ...answer.sections.flatMap((section) => [
+      `**${escapeText(section.heading)}**`,
+      '',
+      ...section.lines.map((line) => `- ${escapeText(line, true)}`),
+      '',
+    ]),
+    `Assistant limits: ${escapeText(answer.disclaimer)}`,
+    '',
+  ];
+}
 
 /** Remove control characters and escape Markdown/HTML metacharacters in untrusted text. */
 export function escapeText(value: string, tableCell = false): string {
@@ -134,6 +174,7 @@ export function buildMarkdownReport(input: ReportInput): string {
     '- Imported timestamps without a zone are treated as UTC.',
     `- ${escapeText(ruleSettingsLine(settings || DEFAULT_SETTINGS))}`,
     '',
+    ...assistantMarkdown(assistantSummary(input)),
     '## Investigation leads',
     '',
     leads.length === 0
@@ -217,6 +258,12 @@ export function buildJsonReport(input: ReportInput): string {
       rejectedCount: dataset.errors.length,
     },
     settings,
+    assistant: {
+      ...assistantSummary(input),
+      generatedLocally: true,
+      model: 'none (deterministic text from the parsed events and rule output)',
+      note: ASSISTANT_REPORT_NOTE,
+    },
     leads: leads.map((lead) => ({ ...lead, ruleName: RULE_META[lead.ruleId].name })),
     caseEvidence: caseEvidence
       .map((id) => byId.get(id))

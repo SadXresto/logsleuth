@@ -109,6 +109,51 @@ describe('markdown report', () => {
     expect(markdown).toContain('demo-incident.jsonl (jsonl, 4 events)');
   });
 
+  it('includes the local assistant summary with a local-only note', () => {
+    const markdown = buildMarkdownReport(reportInput());
+    expect(markdown).toContain('## Local assistant summary');
+    expect(markdown).toContain('Generated locally on your device from the parsed events and the rule output.');
+    expect(markdown).toContain('No trained model');
+    expect(markdown).toContain('Case overview');
+    expect(markdown).toContain('4 events from 1 file');
+    expect(markdown).toContain('Assistant limits: Local assistant:');
+    // The summary comes before the leads, so it reads as an overview.
+    expect(markdown.indexOf('## Local assistant summary')).toBeLessThan(
+      markdown.indexOf('## Investigation leads'),
+    );
+  });
+
+  it('escapes hostile text inside the assistant summary', () => {
+    const hostile = '<b>x</b>|ops';
+    const hostileEvents = [
+      event({ id: 'h1', account: hostile }),
+      event({ id: 'h2', account: hostile, timestamp: ts + 60_000 }),
+      event({ id: 'h3', account: hostile, timestamp: ts + 120_000 }),
+      event({
+        id: 'h4',
+        account: hostile,
+        action: 'login_success',
+        outcome: 'success',
+        timestamp: ts + 180_000,
+      }),
+    ];
+    const markdown = buildMarkdownReport(
+      reportInput({
+        dataset: { ...dataset, events: hostileEvents },
+        leads: detectLeads(hostileEvents, DEFAULT_SETTINGS),
+        bookmarks: [],
+        notes: {},
+        caseEvidence: [],
+      }),
+    );
+    const summary = markdown.slice(
+      markdown.indexOf('## Local assistant summary'),
+      markdown.indexOf('## Investigation leads'),
+    );
+    expect(summary).not.toContain('<b>x</b>');
+    expect(summary).toContain('&lt;b&gt;x&lt;/b&gt;\\|ops');
+  });
+
   it('does not break when there are no leads or evidence', () => {
     const markdown = buildMarkdownReport(
       reportInput({ leads: [], bookmarks: [], notes: {}, caseEvidence: [] }),
@@ -139,6 +184,27 @@ describe('JSON report', () => {
     expect(parsed.notes.e1).toContain('owner');
     expect(parsed.limitations.join(' ')).toContain('Heuristics');
     expect(parsed.evidence[0].raw).toEqual({ note: 'raw record', nested: { pipe: 'a|b' } });
+  });
+
+  it('carries the local assistant summary and its local-only note', () => {
+    const parsed = JSON.parse(buildJsonReport(reportInput())) as {
+      assistant: {
+        title: string;
+        paragraphs: string[];
+        sections: Array<{ heading: string; lines: string[] }>;
+        disclaimer: string;
+        generatedLocally: boolean;
+        model: string;
+        note: string;
+      };
+    };
+    expect(parsed.assistant.title).toBe('Case overview');
+    expect(parsed.assistant.generatedLocally).toBe(true);
+    expect(parsed.assistant.model).toContain('none');
+    expect(parsed.assistant.note).toContain('Generated locally on your device');
+    expect(parsed.assistant.disclaimer).toContain('no trained model');
+    expect(parsed.assistant.paragraphs.join(' ')).toContain('4 events from 1 file');
+    expect(parsed.assistant.sections.some((section) => section.heading === 'Leads by severity')).toBe(true);
   });
 
   it('keeps raw records out of the top level', () => {
