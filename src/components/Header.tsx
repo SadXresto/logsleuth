@@ -68,6 +68,19 @@ export function Header() {
           className="btn btn-ghost"
           onClick={() => {
             if (!dataset) {
+              notify('Load the demo or import logs before you ask the assistant.', 'info');
+              return;
+            }
+            dispatch({ type: 'assistant', open: true });
+          }}
+        >
+          Assistant
+        </button>
+        <button
+          type="button"
+          className="btn btn-ghost"
+          onClick={() => {
+            if (!dataset) {
               notify('Load the demo or import logs before you open the report.', 'info');
               return;
             }

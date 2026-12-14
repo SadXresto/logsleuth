@@ -55,6 +55,7 @@ interface State {
   loading: LoadingState;
   importError: string | null;
   reportOpen: boolean;
+  assistantOpen: boolean;
   settingsOpen: boolean;
   walkthroughOpen: boolean;
   walkthroughStep: number;
@@ -79,6 +80,7 @@ type Action =
   | { type: 'settings'; patch: Partial<RuleSettings> }
   | { type: 'reset-settings' }
   | { type: 'report'; open: boolean }
+  | { type: 'assistant'; open: boolean }
   | { type: 'settings-open'; open: boolean }
   | { type: 'walkthrough'; open: boolean; step?: number }
   | { type: 'toast'; toast: Toast | null }
@@ -110,6 +112,7 @@ function initialState(): State {
     loading: { active: false, label: '', progress: 0 },
     importError: null,
     reportOpen: false,
+    assistantOpen: false,
     settingsOpen: false,
     walkthroughOpen: false,
     walkthroughStep: 0,
@@ -170,6 +173,7 @@ function reducer(state: State, action: Action): State {
         notes: {},
         caseEvidence: [],
         reportOpen: false,
+        assistantOpen: false,
         inspectorOpen: false,
         importError: null,
       };
@@ -218,6 +222,8 @@ function reducer(state: State, action: Action): State {
       return { ...state, settings: { ...DEFAULT_SETTINGS } };
     case 'report':
       return { ...state, reportOpen: action.open };
+    case 'assistant':
+      return { ...state, assistantOpen: action.open };
     case 'settings-open':
       return { ...state, settingsOpen: action.open };
     case 'walkthrough':

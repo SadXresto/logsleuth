@@ -7,6 +7,7 @@ import { LeadsPanel } from './components/LeadsPanel';
 import { Timeline } from './components/Timeline';
 import { Inspector } from './components/Inspector';
 import { ReportDialog } from './components/ReportDialog';
+import { AssistantDialog } from './components/AssistantDialog';
 import { SettingsDialog } from './components/SettingsDialog';
 import { Walkthrough } from './components/Walkthrough';
 
@@ -57,6 +58,7 @@ export default function App() {
 
       <Walkthrough />
       <ReportDialog />
+      <AssistantDialog />
       <SettingsDialog />
 
       {state.loading.active && (

@@ -59,6 +59,9 @@ npm run preview
    self-contained Markdown or JSON report with raw records.
 7. **Use the demo.** A synthetic shift with normal activity plus a plausible incident, and a
    seven-step guided walkthrough.
+8. **Ask the local assistant.** A short professional answer for the overview, the leads, the case
+   evidence or the data quality. It writes from the parsed events and rule output already on the
+   page, cites event IDs, and states the limits. It has no trained model and no network calls.
 
 ## Evidence-to-lead view
 
@@ -146,6 +149,8 @@ missing, the parser infers a type and outcome from the message text.
   or external AI calls.
 - Imported and pasted content is treated as untrusted data. It is rendered as React text, never as HTML,
   and is never executed. Markdown exports escape HTML and table characters.
+- The local assistant is text built from your parsed data and rule output. It has no trained model, no
+  downloaded weights and no network request. It cannot see logs that were not imported.
 - Logs are held in memory for the tab. Settings, bookmarks, notes, case details and evidence IDs are saved
   in this browser's `localStorage`; the log records themselves are not. Export before you close the tab.
 - The tool has no scanning, exploitation, persistence or credential-collection features. Use it only on
@@ -174,7 +179,8 @@ npm run build       # production build
 
 Parsing tests cover JSONL, CSV, aliases, timestamps, rejection reasons and rejected-row export. Rule
 tests cover each heuristic and its boundaries. Report tests cover escaping, evidence inclusion and
-valid JSON.
+valid JSON. Assistant tests cover scope counts, event citations, hostile text as plain data and the
+data-quality report.
 
 ## Project structure
 
@@ -201,6 +207,8 @@ public/samples/ demo and CSV sample logs
   or notes for those exact events will not attach to them.
 - Timestamps are treated as UTC; time zone conversion is not applied.
 - The evidence list is ordered by the analyst, not by causal inference.
+- The local assistant is not an AI model. It writes fixed, professional text from your data and the
+  rules. It adds no new facts, no threat intelligence and no severity of its own.
 
 ## Updates
 

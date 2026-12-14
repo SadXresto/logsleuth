@@ -2307,3 +2307,50 @@ pre {
     font-size: 12px;
   }
 }
+
+.assistant-answer {
+  display: grid;
+  gap: 14px;
+  max-height: 56vh;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.assistant-title {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.assistant-answer p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+.assistant-section h4 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.assistant-section ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.assistant-note {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  font-size: 11px !important;
+  color: var(--text-faint) !important;
+}
