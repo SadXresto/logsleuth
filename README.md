@@ -12,6 +12,10 @@ check next.
 
 LogSleuth is not a SIEM. It is a focused analysis surface for a set of exported logs.
 
+Public project page: <https://github.com/SadXresto/logsleuth>. Read new updates in the
+[commit history](https://github.com/SadXresto/logsleuth/commits/main) and the
+[releases](https://github.com/SadXresto/logsleuth/releases).
+
 ## Quick start
 
 Requirements: Node.js 20 or newer.
@@ -197,6 +201,17 @@ public/samples/ demo and CSV sample logs
   or notes for those exact events will not attach to them.
 - Timestamps are treated as UTC; time zone conversion is not applied.
 - The evidence list is ordered by the analyst, not by causal inference.
+
+## Updates
+
+Changes land on `main` as commits, and tagged releases describe larger changes. Every push and pull
+request to `main` must pass the CI workflow in `.github/workflows/ci.yml`, which runs `npm ci`,
+the typecheck, the tests and the build.
+
+- Commit history: <https://github.com/SadXresto/logsleuth/commits/main>
+- Releases: <https://github.com/SadXresto/logsleuth/releases>
+
+Follow the repository to get new updates.
 
 ## License
 
