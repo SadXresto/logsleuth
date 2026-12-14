@@ -12,9 +12,10 @@ check next.
 
 LogSleuth is not a SIEM. It is a focused analysis surface for a set of exported logs.
 
-Public project page: <https://github.com/SadXresto/logsleuth>. Read new updates in the
+**Run it now:** <https://logsleuth-p9igwo-preview.freebuff.site>. Read new updates in the
 [commit history](https://github.com/SadXresto/logsleuth/commits/main) and the
-[releases](https://github.com/SadXresto/logsleuth/releases).
+[releases](https://github.com/SadXresto/logsleuth/releases) on the
+[public project page](https://github.com/SadXresto/logsleuth).
 
 ## Quick start
 
@@ -56,12 +57,15 @@ npm run preview
    rationale, next checks, rule limits, and the exact event IDs. Every cited event shows which leads
    reference it.
 6. **Record the case.** Bookmark events, add notes, build an ordered evidence list, and export a
-   self-contained Markdown or JSON report with raw records.
+   self-contained Markdown or JSON report with raw records. The report starts with the local
+   assistant summary and a note that it was generated locally from the events and rules.
 7. **Use the demo.** A synthetic shift with normal activity plus a plausible incident, and a
    seven-step guided walkthrough.
 8. **Ask the local assistant.** A short professional answer for the overview, the leads, the case
    evidence or the data quality. It writes from the parsed events and rule output already on the
-   page, cites event IDs, and states the limits. It has no trained model and no network calls.
+   page, cites event IDs, and states the limits. It has no trained model and no network calls. The
+   Markdown and JSON reports include the overview summary, with a note that it was generated locally
+   from the events and rules.
 
 ## Evidence-to-lead view
 
@@ -179,8 +183,8 @@ npm run build       # production build
 
 Parsing tests cover JSONL, CSV, aliases, timestamps, rejection reasons and rejected-row export. Rule
 tests cover each heuristic and its boundaries. Report tests cover escaping, evidence inclusion and
-valid JSON. Assistant tests cover scope counts, event citations, hostile text as plain data and the
-data-quality report.
+valid JSON, and the local assistant summary with its local-only note. Assistant tests cover scope
+counts, event citations, hostile text as plain data and the data-quality report.
 
 ## Project structure
 
