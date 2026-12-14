@@ -215,7 +215,7 @@ Follow the repository to get new updates.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. Copyright (c) 2026 SadXresto and LogSleuth contributors. See [LICENSE](LICENSE).
 
 ## Contributing
 
