@@ -1,0 +1,51 @@
+{"@timestamp":"2026-12-09T03:10:41Z","Computer":"WS-311","TargetUserName":"dave","IpAddress":"10.10.9.44","EventType":"logon","Status":"success","Severity":"info","Message":"Interactive logon succeeded"}
+{"ts":"2026-12-09T07:58:03Z","host":"SRV-FS01","user":"svc_backup","src_ip":"10.10.5.21","action":"login_success","status":"success","message":"Service logon succeeded for scheduled backup"}
+{"ts":"2026-12-09T08:01:12Z","host":"WS-204","user":"alice","src_ip":"10.10.2.20","action":"login_success","status":"success","message":"Interactive logon succeeded"}
+{"ts":"2026-12-09T08:01:40Z","host":"WS-204","user":"alice","process":"explorer.exe","action":"process_start","message":"Process created: explorer.exe"}
+{"ts":"2026-12-09T08:02:05Z","host":"WS-204","user":"alice","process":"chrome.exe","action":"process_start","message":"Process created: chrome.exe"}
+{"ts":"2026-12-09T08:02:44Z","host":"WS-204","user":"alice","src_ip":"10.10.2.20","dst_ip":"10.10.0.10","action":"network","message":"DNS query for intranet.example.com"}
+{"ts":"2026-12-09T08:05:31Z","host":"WS-118","user":"bob","src_ip":"10.10.2.51","action":"login_success","status":"success","message":"Interactive logon succeeded"}
+{"ts":"2026-12-09T08:06:02Z","host":"WS-118","user":"bob","process":"teams.exe","action":"process_start","message":"Process created: teams.exe"}
+{"ts":"2026-12-09T08:09:14Z","host":"WS-230","user":"carol","src_ip":"10.10.2.63","action":"login_success","status":"success","message":"Interactive logon succeeded"}
+{"ts":"2026-12-09T08:09:40Z","host":"WS-230","user":"carol","process":"outlook.exe","action":"process_start","message":"Process created: outlook.exe"}
+{"timestamp":"2026-12-09T08:15:22Z","hostname":"SRV-FS01","username":"svc_backup","process":"robocopy.exe","action":"process_start","message":"Process created: robocopy.exe backup job"}
+{"ts":"2026-12-09T08:16:02Z","host":"SRV-FS01","user":"svc_backup","process":"robocopy.exe","action":"process_start","message":"Process created: robocopy.exe backup job"}
+{"ts":"2026-12-09T08:20:11Z","host":"WS-204","user":"alice","action":"file_access","message":"File read: \\\\FS01\\finance\\q4-budget.xlsx"}
+{"ts":"2026-12-09T08:31:05Z","host":"WS-118","user":"bob","src_ip":"10.10.2.51","action":"logon_failure","status":"failure","message":"Logon failed: bad password"}
+{"ts":"2026-12-09T08:31:19Z","host":"WS-118","user":"bob","src_ip":"10.10.2.51","action":"logon_success","status":"success","message":"Interactive logon succeeded"}
+{"ts":"2026-12-09T08:45:33Z","host":"WS-230","user":"carol","src_ip":"10.10.2.63","action":"file_access","message":"File read: \\\\FS01\\hr\\policy.pdf"}
+{"ts":"2026-12-09T09:02:18Z","host":"WS-204","user":"alice","action":"network","src_ip":"10.10.2.20","dst_ip":"10.10.0.25","message":"Connection to mail server 443"}
+{"ts":"2026-12-09T09:12:08Z","host":"WS-230","user":"carol","process":"powershell.exe","action":"process_start","message":"Process created: powershell.exe -File inventory.ps1"}
+{"ts":"2026-12-09T09:40:51Z","host":"WS-118","user":"bob","process":"cmd.exe","action":"process_start","message":"Process created: cmd.exe /c gpupdate /force"}
+{"ts":"2026-12-09T10:04:12Z","host":"WS-204","user":"alice","src_ip":"10.10.2.20","action":"logout","message":"User logged off"}
+{"ts":"2026-12-09T10:10:07Z","host":"WS-311","user":"dave","src_ip":"10.10.2.77","action":"login_success","status":"success","message":"Interactive logon succeeded"}
+{"ts":"2026-12-09T10:12:33Z","host":"WS-311","user":"dave","process":"chrome.exe","action":"process_start","message":"Process created: chrome.exe"}
+{"ts":"2026-12-09T10:30:44Z","host":"WS-118","user":"bob","action":"file_access","message":"File read: \\\\FS01\\projects\\notes.docx"}
+{"ts":"2026-12-09T10:41:02Z","host":"WS-230","user":"carol","action":"network","src_ip":"10.10.2.63","dst_ip":"10.10.0.10","message":"DNS query for updates.example.com"}
+{"ts":"2026-12-09T11:03:12Z","host":"SRV-FS01","user":"svc_backup","src_ip":"10.10.5.21","action":"login_success","status":"success","message":"Service logon succeeded"}
+{"@timestamp":"2026-12-09T11:10:22Z","Computer":"VPN-GW01","TargetUserName":"alice","IpAddress":"198.51.100.23","EventType":"logon_failure","Status":"failure","Severity":"medium","Message":"VPN logon failed: invalid credentials"}
+{"@timestamp":"2026-12-09T11:10:48Z","Computer":"VPN-GW01","TargetUserName":"bob","IpAddress":"198.51.100.23","EventType":"logon_failure","Status":"failure","Severity":"medium","Message":"VPN logon failed: invalid credentials"}
+{"@timestamp":"2026-12-09T11:11:05Z","Computer":"VPN-GW01","TargetUserName":"carol","IpAddress":"198.51.100.23","EventType":"logon_failure","Status":"failure","Severity":"medium","Message":"VPN logon failed: invalid credentials"}
+{"@timestamp":"2026-12-09T11:11:39Z","Computer":"VPN-GW01","TargetUserName":"dave","IpAddress":"198.51.100.23","EventType":"logon_failure","Status":"failure","Severity":"medium","Message":"VPN logon failed: invalid credentials"}
+{"ts":"2026-12-09T11:14:03Z","host":"VPN-GW01","user":"svc_backup","src_ip":"203.0.113.45","action":"logon_failure","status":"failure","severity":"medium","message":"VPN logon failed: invalid credentials"}
+{"ts":"2026-12-09T11:14:41Z","host":"VPN-GW01","user":"svc_backup","src_ip":"203.0.113.45","action":"logon_failure","status":"failure","severity":"medium","message":"VPN logon failed: invalid credentials"}
+{"ts":"2026-12-09T11:15:09Z","host":"VPN-GW01","user":"svc_backup","src_ip":"203.0.113.45","action":"logon_failure","status":"failure","severity":"medium","message":"VPN logon failed: invalid credentials"}
+{"ts":"2026-12-09T11:15:44Z","host":"VPN-GW01","user":"svc_backup","src_ip":"203.0.113.45","action":"logon_failure","status":"failure","severity":"medium","message":"VPN logon failed: invalid credentials"}
+{"ts":"2026-12-09T11:16:20Z","host":"VPN-GW01","user":"svc_backup","src_ip":"203.0.113.45","action":"logon_failure","status":"failure","severity":"medium","message":"VPN logon failed: invalid credentials"}
+{"ts":"2026-12-09T11:16:58Z","host":"VPN-GW01","user":"svc_backup","src_ip":"203.0.113.45","action":"logon_failure","status":"failure","severity":"medium","message":"VPN logon failed: invalid credentials"}
+{"ts":"2026-12-09T11:18:02Z","host":"SRV-DC01","user":"svc_backup","src_ip":"203.0.113.45","action":"logon_success","status":"success","severity":"high","message":"Remote interactive logon succeeded"}
+{"ts":"2026-12-09T11:19:30Z","host":"SRV-DC01","user":"j.ops","src_ip":"10.10.5.9","action":"login_success","status":"success","message":"Interactive logon succeeded for admin j.ops"}
+{"ts":"2026-12-09T11:20:15Z","host":"SRV-DC01","user":"svc_backup","actor":"j.ops","action":"group_change","status":"success","severity":"high","message":"User svc_backup added to group Domain Admins by j.ops"}
+{"ts":"2026-12-09T11:22:40Z","host":"SRV-DC01","user":"svc_backup","process":"powershell.exe","parent_process":"wmiprvse.exe","action":"process_start","severity":"high","message":"Process created: powershell.exe -NoProfile -EncodedCommand <demo-value>"}
+{"ts":"2026-12-09T11:24:51Z","host":"SRV-DC01","user":"svc_backup","process":"rclone.exe","parent_process":"cmd.exe","action":"process_start","severity":"high","message":"Process created: rclone.exe"}
+{"ts":"2026-12-09T11:26:12Z","host":"SRV-DC01","user":"svc_backup","src_ip":"10.10.1.10","dst_ip":"198.51.100.77","action":"network","severity":"high","message":"Outbound connection to 198.51.100.77:443"}
+{"ts":"2026-12-09T11:31:27Z","host":"SRV-DC01","user":"svc_backup","process":"cmd.exe","parent_process":"powershell.exe","action":"process_start","message":"Process created: cmd.exe /c whoami"}
+{"ts":"2026-12-09T11:33:18Z","host":"SRV-FS01","user":"svc_backup","src_ip":"203.0.113.45","action":"login_success","status":"success","message":"Remote logon succeeded"}
+{"ts":"2026-12-09T11:41:02Z","host":"SRV-DC01","user":"svc_backup","action":"file_access","message":"Share accessed: \\\\SRV-DC01\\SYSVOL"}
+{"ts":"2026-12-09T11:52:30Z","host":"WS-204","user":"alice","src_ip":"10.10.2.20","action":"login_success","status":"success","message":"Interactive logon succeeded"}
+{"ts":"2026-12-09T12:14:09Z","host":"SRV-DC01","user":"new.analyst","actor":"helpdesk.ops","action":"group_change","status":"success","message":"User new.analyst added to group SOC-Analysts by helpdesk.ops (ticket CHG-1042)"}
+{"ts":"2026-12-09T12:40:15Z","host":"WS-118","user":"bob","process":"teams.exe","action":"process_start","message":"Process created: teams.exe"}
+{"ts":"2026-12-09T13:02:41Z","host":"WS-230","user":"carol","process":"outlook.exe","action":"process_start","message":"Process created: outlook.exe"}
+{"ts":"2026-12-09T13:10:02Z","host":"WS-204","user":"alice","process":"explorer.exe","action":"process_start","message":"Process created: explorer.exe"}
+{"ts":"2026-12-09T14:05:18Z","host":"WS-311","user":"dave","src_ip":"10.10.2.77","action":"logon_failure","status":"failure","message":"Logon failed: bad password"}
+{"ts":"2026-12-09T15:20:44Z","host":"WS-204","user":"alice","src_ip":"10.10.2.20","action":"logout","message":"User logged off"}

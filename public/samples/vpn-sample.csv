@@ -1,0 +1,14 @@
+TimeGenerated,Computer,TargetUserName,IpAddress,EventType,Status,Severity,Message,Process
+2026-12-10T08:02:11Z,VPN-GW01,alice,10.10.2.20,login,success,info,"VPN session opened, MFA accepted",
+2026-12-10T08:17:44Z,VPN-GW01,bob,10.10.2.51,login,success,info,VPN session opened,
+2026-12-10T08:44:02Z,WS-118,bob,10.10.2.51,process_start,success,low,Process created: cmd.exe,cmd.exe
+2026-12-10T09:03:55Z,VPN-GW01,carol,10.10.2.63,login,success,info,VPN session opened,
+2026-12-10T09:21:18Z,VPN-GW01,dave,10.10.2.77,login,failed,medium,"VPN logon failed: invalid credentials",
+2026-12-10T09:21:51Z,VPN-GW01,dave,10.10.2.77,login,success,info,VPN session opened,
+2026-12-10T09:40:07Z,WS-230,carol,10.10.2.63,process_start,success,low,Process created: powershell.exe,powershell.exe
+2026-12-10T10:05:44Z,VPN-GW01,alice,10.10.2.20,logout,success,info,VPN session closed,
+n/a,VPN-GW01,eve,198.51.100.55,login,failed,medium,"Bad timestamp should be rejected",
+2026-12-10T10:22:10Z,VPN-GW01,bob,10.10.2.51,login,success,info,This row is missing a column
+2026-12-10T10:31:36Z,VPN-GW01,frank,203.0.113.88,login,failed,medium,"VPN logon failed: invalid credentials",
+2026-12-10T10:32:04Z,VPN-GW01,frank,203.0.113.88,login,failed,medium,"VPN logon failed: invalid credentials",
+2026-12-10T10:33:12Z,VPN-GW01,frank,203.0.113.88,login,success,medium,"VPN session opened after repeated failures",
